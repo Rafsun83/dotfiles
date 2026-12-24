@@ -21,11 +21,13 @@ git clone https://github.com/<your-username>/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 bash terminal-setup.sh
 
-# 3. Activate
-source ~/.zshrc
+# 3. Activate (or just open a new terminal)
+exec zsh
 ```
 
-Then reopen your terminal.
+The script makes your default GNOME Terminal profile start Zsh. Your system default shell is not changed, so other apps may still open Bash.
+
+> Don't run `source ~/.zshrc` from Bash: the file contains Zsh-only code and will print errors.
 
 ## Customization
 
