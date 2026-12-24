@@ -3,6 +3,12 @@ set -e
 
 echo "==> Starting terminal setup..."
 
+# ── 0. Check for Zsh ─────────────────────────────────────────────────────────
+if ! ZSH_PATH="$(command -v zsh)"; then
+  echo "Error: zsh is not installed. Install it first (e.g. sudo apt install zsh)." >&2
+  exit 1
+fi
+
 # ── 1. Install Starship ──────────────────────────────────────────────────────
 echo "==> Installing Starship..."
 mkdir -p "$HOME/.local/bin"
@@ -53,7 +59,7 @@ error_symbol = "[❯](bold red)"
 EOF
 
 # Replace placeholder with actual home directory path
-sed -i "s|HOME_PLACEHOLDER|/home/$(whoami)|" "$HOME/.config/starship.toml"
+sed -i "s|HOME_PLACEHOLDER|$HOME|" "$HOME/.config/starship.toml"
 
 # ── 4. Install JetBrainsMono Nerd Font ───────────────────────────────────────
 echo "==> Installing JetBrainsMono Nerd Font..."
@@ -82,13 +88,15 @@ if command -v gsettings &>/dev/null; then
   gsettings set $BASE font                  'JetBrainsMono Nerd Font 12'
   gsettings set $BASE use-system-font       false
   gsettings set $BASE use-theme-colors      false
+  # Start Zsh even if it is not the system default shell
+  gsettings set $BASE custom-command        "$ZSH_PATH"
+  gsettings set $BASE use-custom-command    true
   echo "    GNOME Terminal configured."
 else
   echo "    GNOME Terminal not found, skipping."
 fi
 
 echo ""
-echo "✓ Setup complete! Run the following to activate now:"
-echo "    source ~/.zshrc"
-echo ""
-echo "Then reopen your terminal to see everything applied."
+echo "✓ Setup complete! Open a new terminal to see everything applied,"
+echo "or run the following to switch this one to Zsh now:"
+echo "    exec zsh"
